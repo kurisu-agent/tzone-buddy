@@ -12,7 +12,8 @@ A beautiful terminal-based world clock TUI (Text User Interface) inspired by Wor
 - **🔍 Smart city search** - Fuzzy search through 500+ cities worldwide
 - **⌨️ Vim-style navigation** - Intuitive keyboard shortcuts for power users
 - **🔄 Auto-updates** - Automatically checks for and installs updates
-- **🏠 Home timezone** - Always shows your system timezone at the top
+- **🏠 Home timezone** - Your system timezone is always shown, highlighted
+- **🕒 Sorted by time** - Rows, home included, sort by UTC offset (furthest ahead first), and a city you add lands in place
 - **🙈 Session hiding** - Tuck rows away for the current session without deleting them
 - **📐 Responsive layout** - Adapts to your terminal size
 

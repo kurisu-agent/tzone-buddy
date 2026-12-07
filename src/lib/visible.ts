@@ -6,9 +6,12 @@ export function cityKey(city: City): string {
 }
 
 /**
- * Rows the grid shows: the home city first, then the rest sorted by UTC
+ * Rows the grid shows: every city, the home city included, sorted by UTC
  * offset (furthest in the future first), minus any keys hidden for this
- * session. Hiding is never written to the config.
+ * session. The home row sorts in with the rest; the grid highlights it by
+ * key, not by position. Ties keep their order (home first, then the config
+ * order), so equal-offset rows never jump around. Hiding is never written
+ * to the config.
  */
 export function visibleCities(
   cities: City[],
@@ -17,12 +20,11 @@ export function visibleCities(
   referenceTime: DateTime,
 ): City[] {
   const home = cityKey(homeCity);
-  const others = cities
-    .filter((c) => cityKey(c) !== home && !hidden.has(cityKey(c)))
+  return [homeCity, ...cities.filter((c) => cityKey(c) !== home)]
+    .filter((c) => !hidden.has(cityKey(c)))
     .sort(
       (a, b) =>
         referenceTime.setZone(b.timezone).offset -
         referenceTime.setZone(a.timezone).offset,
     );
-  return hidden.has(home) ? others : [homeCity, ...others];
 }
