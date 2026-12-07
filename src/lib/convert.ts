@@ -2,7 +2,7 @@ import Fuse from "fuse.js";
 import { DateTime, IANAZone } from "luxon";
 import { cities } from "../data/cities.js";
 import { loadConfig } from "./config.js";
-import { countryFlag } from "./flags.js";
+import { cityFlag } from "./flags.js";
 import { getAbbreviation } from "./timezone.js";
 import type { City } from "../types/index.js";
 
@@ -387,7 +387,7 @@ export function renderLookup(
     sorted.forEach((city, i) => {
       const z = zoned[i]!;
       lines.push(
-        `${countryFlag(city.country)} ${city.name.padEnd(nameWidth)}  ${getAbbreviation(z).padEnd(abbrWidth)}  ${timeSpan(z, ends[i])}  ${z.toFormat("ccc yyyy-MM-dd")}`,
+        `${cityFlag(city)} ${city.name.padEnd(nameWidth)}  ${getAbbreviation(z).padEnd(abbrWidth)}  ${timeSpan(z, ends[i])}  ${z.toFormat("ccc yyyy-MM-dd")}`,
       );
     });
   } else {
@@ -405,7 +405,7 @@ export function renderLookup(
     const dayWidth = Math.max(...days.map((d) => d.length));
     sorted.forEach((city, i) => {
       lines.push(
-        `${countryFlag(city.country)} ${labels[i]!.padEnd(cityWidth)}  ${days[i]!.padEnd(dayWidth)} ${timeSpan(zoned[i]!, ends[i])}`,
+        `${cityFlag(city)} ${labels[i]!.padEnd(cityWidth)}  ${days[i]!.padEnd(dayWidth)} ${timeSpan(zoned[i]!, ends[i])}`,
       );
     });
   }

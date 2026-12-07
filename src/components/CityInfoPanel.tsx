@@ -2,7 +2,7 @@ import React from "react";
 import { Box, Text } from "ink";
 import type { TimezoneRowData } from "../types/index.js";
 import { useTheme } from "../hooks/useTheme.js";
-import { countryFlag } from "../lib/flags.js";
+import { cityFlag } from "../lib/flags.js";
 
 interface Props {
   row: TimezoneRowData;
@@ -28,7 +28,7 @@ function CityInfoPanelInner({ row, isSelected, isHome, width }: Props) {
     <Box flexDirection="column" width={width} marginRight={1}>
       <Text>
         <Text color={iconColor}>{icon}</Text>
-        <Text>{countryFlag(row.city.country)} </Text>
+        <Text>{cityFlag(row.city)} </Text>
         <Text color={nameColor} bold={isSelected || isHome}>
           {name}
         </Text>

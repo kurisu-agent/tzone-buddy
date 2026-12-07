@@ -1,6 +1,10 @@
 import type { City } from "../types/index.js";
+import { UTC_ZONES } from "../lib/flags.js";
 
 export const cities: City[] = [
+  // Not a city: plain UTC, addable like one. No country, so it gets the globe.
+  { name: "UTC", timezone: "UTC", country: "" },
+
   // North America
   { name: "New York", timezone: "America/New_York", country: "US" },
   { name: "Los Angeles", timezone: "America/Los_Angeles", country: "US" },
@@ -163,7 +167,9 @@ export const defaultCities: City[] = [
 
 /** Look up the system timezone in the city DB, or synthesize a city from the IANA id. */
 export function getHomeCity(): City {
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  const raw = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  // Etc/UTC and friends are the UTC entry, so adding UTC never doubles it.
+  const tz = UTC_ZONES.has(raw) ? "UTC" : raw;
   const match = cities.find((c) => c.timezone === tz);
   if (match) return { ...match };
   // Derive a readable name from the IANA id: "America/New_York" → "New York"
