@@ -9,7 +9,7 @@ A beautiful terminal-based world clock TUI (Text User Interface) inspired by Wor
 - **📍 Multi-timezone display** - Track multiple cities and their local times simultaneously
 - **⏰ Time sliding** - Navigate through past and future times to coordinate meetings
 - **🎨 Beautiful themes** - Choose from 6 built-in color schemes including Catppuccin, Dracula, Nord, and more
-- **🔍 Smart city search** - Fuzzy search through 500+ cities worldwide
+- **🔍 Smart city search** - Fuzzy search by city or country name (`japan` lists Tokyo and Osaka), plus UTC
 - **⌨️ Vim-style navigation** - Intuitive keyboard shortcuts for power users
 - **🔄 Auto-updates** - Automatically checks for and installs updates
 - **🏠 Home timezone** - Your system timezone is always shown, highlighted

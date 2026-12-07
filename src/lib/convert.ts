@@ -2,6 +2,7 @@ import Fuse from "fuse.js";
 import { DateTime, IANAZone } from "luxon";
 import { cities } from "../data/cities.js";
 import { loadConfig } from "./config.js";
+import { countryName } from "./country.js";
 import { cityFlag } from "./flags.js";
 import { getAbbreviation } from "./timezone.js";
 import type { City } from "../types/index.js";
@@ -291,16 +292,6 @@ export function parseLeadingArgs(
     date,
     zoneQuery: positional.slice(i).join(" ") || "UTC",
   };
-}
-
-const regionNames = new Intl.DisplayNames(["en"], { type: "region" });
-
-function countryName(code: string): string {
-  try {
-    return regionNames.of(code) ?? code;
-  } catch {
-    return code;
-  }
 }
 
 /**

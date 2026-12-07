@@ -51,3 +51,32 @@ describe("UTC as a zone", () => {
     expect(getHomeCity()).toEqual({ name: "UTC", timezone: "UTC", country: "" });
   });
 });
+
+describe("search by country name", () => {
+  const countries = (q: string) => searchCities(q).map((c) => c.country);
+
+  test("a country name lists its cities first", () => {
+    expect(countries("Japan").slice(0, 2)).toEqual(["JP", "JP"]);
+    expect(countries("Germany")).toEqual(["DE", "DE"]);
+    expect(countries("United Kingdom").slice(0, 2)).toEqual(["GB", "GB"]);
+  });
+
+  test("every city of the country is listed (up to the 10-row limit)", () => {
+    expect(searchCities("Australia").slice(0, 5).map((c) => c.name).sort()).toEqual(
+      ["Adelaide", "Brisbane", "Melbourne", "Perth", "Sydney"],
+    );
+    const us = countries("United States");
+    expect(us).toHaveLength(10);
+    expect(us.every((c) => c === "US")).toBe(true);
+  });
+
+  test("country search is fuzzy and case-blind", () => {
+    expect(countries("japn")[0]).toBe("JP");
+    expect(countries("brazil")).toEqual(["BR", "BR"]);
+  });
+
+  test("city names still match first", () => {
+    expect(searchCities("tokyo")[0]?.name).toBe("Tokyo");
+    expect(searchCities("paris")[0]?.name).toBe("Paris");
+  });
+});
